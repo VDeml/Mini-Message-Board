@@ -8,7 +8,16 @@
     <h1>
       <%= title %>
     </h1>
-    
+    <a href="/new" >Write a new message!</a>
+    <ul class="messages">
+        <% messages.forEach((message, index) => { %>
+            <h2 class="messageUser"> <%= message.user %> </h2>
+            <p class="messageBody"> <%= message.text %> </p>
+            <p class="messageDate"> <%= message.added %> </p>
+            <a href="message/<%= index %>" >Details</a>
+        <% }); %>
+
+    </ul>
 
 
   </body>

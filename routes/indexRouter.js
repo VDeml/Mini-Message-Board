@@ -20,4 +20,13 @@ indexRouter.get("/", (req, res) => {
     res.render("index", { title: "Welcome to my Mini Messageboard!", messages: messages})
 })
 
-module.exports = indexRouter
+indexRouter.get("/new", (req, res) => {
+    res.render("form")
+})
+
+indexRouter.post("/new", (req, res) => {
+    messages.push({ text: req.body.messageInput, user: req.body.userInput, added: new Date() });
+    res.redirect("/")
+})
+
+module.exports = { indexRouter, messages }
