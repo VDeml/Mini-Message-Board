@@ -1,9 +1,9 @@
 const express = require('express');
 const app = express();
 const path = require("node:path");
-// load .env file
-const { loadEnvFile } = require('node:process');
-loadEnvFile();
+// load .env file OR instead use node --env-file=.env to load the .env file on the Commmand Line
+// const { loadEnvFile } = require('node:process');
+// loadEnvFile();
 // all the routers
 const { indexRouter } = require("./routes/indexRouter");
 const formRouter = require("./routes/formRouter");
@@ -20,8 +20,8 @@ app.use("/", indexRouter)
 app.use("/message", messagesRouter);
 
 
-
-app.listen(process.env.PORT, (error) => {
+const PORT = process.env.PORT || 8000;
+app.listen(PORT, (error) => {
   if(error) {
     throw error;
   }
