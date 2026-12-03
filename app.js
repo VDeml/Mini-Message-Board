@@ -1,6 +1,9 @@
 const express = require('express');
 const app = express();
 const path = require("node:path");
+// load .env file
+const { loadEnvFile } = require('node:process');
+loadEnvFile();
 // all the routers
 const { indexRouter } = require("./routes/indexRouter");
 const formRouter = require("./routes/formRouter");
@@ -18,14 +21,11 @@ app.use("/message", messagesRouter);
 
 
 
-
-
-const PORT = 8000;
-app.listen(PORT, (error) => {
+app.listen(process.env.PORT, (error) => {
   if(error) {
     throw error;
   }
-  console.log(`Server running at localhost:${PORT}`)
+  console.log(`Server running at localhost:${process.env.PORT}`)
 })
 
 // error handling middleware function
