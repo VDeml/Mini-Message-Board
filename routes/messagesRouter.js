@@ -1,26 +1,11 @@
 const { Router } = require('express');
-const { messages } = require("./indexRouter")
+const db = require("../db/queries")
 
 const messagesRouter = Router()
 
-// those are some default message provided by TOP
-// const messages = [
-//   {
-//     text: "Hi there!",
-//     user: "Amando",
-//     added: new Date()
-//   },
-//   {
-//     text: "Hello World!",
-//     user: "Charles",
-//     added: new Date()
-//   }
-// ];
-
-messagesRouter.get("/:messageId", (req, res) => {
+messagesRouter.get("/:messageId", async (req, res) => {
     const { messageId } = req.params;
-
-    const message = messages[messageId]
+    const message = await db.searchById(messageId)
     res.render("message", {message: message})
 })
 

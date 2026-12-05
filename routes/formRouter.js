@@ -1,9 +1,8 @@
 const { Router } = require("express");
+const formRouterGet = require("../controllers/formController")
 
 const formRouter = Router();
 
-formRouter.get("/", (req, res) => {
-    res.render("form")
-})
+formRouter.get("/", formRouterGet)
 
 module.exports = formRouter;

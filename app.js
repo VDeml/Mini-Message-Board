@@ -5,7 +5,7 @@ const path = require("node:path");
 // const { loadEnvFile } = require('node:process');
 // loadEnvFile();
 // all the routers
-const { indexRouter } = require("./routes/indexRouter");
+const indexRouter = require("./routes/indexRouter");
 const formRouter = require("./routes/formRouter");
 const messagesRouter = require("./routes/messagesRouter");
 
@@ -16,7 +16,7 @@ app.set("views", path.join(__dirname, "views"))
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/", indexRouter)
-//app.use("/new", formRouter);
+app.use("/new", formRouter);
 app.use("/message", messagesRouter);
 
 
@@ -25,7 +25,7 @@ app.listen(PORT, (error) => {
   if(error) {
     throw error;
   }
-  console.log(`Server running at localhost:${process.env.PORT}`)
+  console.log(`Server running at localhost:${PORT}`)
 })
 
 // error handling middleware function

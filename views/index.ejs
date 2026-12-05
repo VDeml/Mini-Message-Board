@@ -10,11 +10,11 @@
     </h1>
     <a href="/new" >Write a new message!</a>
     <ul class="messages">
-        <% messages.forEach((message, index) => { %>
-            <h2 class="messageUser"> <%= message.user %> </h2>
+        <% messages.forEach((message) => { %>
+            <h2 class="messageUser"> <%= message.username %> </h2>
             <p class="messageBody"> <%= message.text %> </p>
             <p class="messageDate"> <%= message.added %> </p>
-            <a href="message/<%= index %>" >Details</a>
+            <a href="message/<%= message.id %>" >Details</a>
         <% }); %>
 
     </ul>
